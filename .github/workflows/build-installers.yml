@@ -1,0 +1,57 @@
+name: Build Installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Package
+            os: macos-latest
+            script: dist:mac:ci
+            artifact_name: removeblanks-macos
+            artifact_path: |
+              dist/*-mac.zip
+          - name: Windows Installer
+            os: windows-latest
+            script: dist:win:ci
+            artifact_name: removeblanks-windows
+            artifact_path: |
+              dist/*.exe
+          - name: Linux Package
+            os: ubuntu-latest
+            script: dist:linux:ci
+            artifact_name: removeblanks-linux
+            artifact_path: |
+              dist/*.AppImage
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build package
+        run: npm run ${{ matrix.script }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
+          if-no-files-found: error

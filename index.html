@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RemoveBlanks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero glass">
+        <img src="assets/icons/icon-1024.png" alt="RemoveBlanks logo" class="app-logo" />
+        <div class="hero-copy">
+          <h1>RemoveBlanks</h1>
+          <p class="subtitle">Paste or drop links copied from CLI output. Spaces are removed, cleaned URLs are validated, and launched in your default browser.</p>
+          <div class="chips">
+            <span class="chip">Paste</span>
+            <span class="chip">Clean</span>
+            <span class="chip">Launch</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <section id="drop-zone" class="drop-zone">
+          <label for="raw-input" class="input-label">Raw Input</label>
+          <textarea id="raw-input" placeholder="Drop text or files here, or paste CLI output..."></textarea>
+        </section>
+
+        <section class="controls">
+          <button id="open-btn" class="btn-primary">Launch Cleaned URLs</button>
+          <button id="clear-btn" class="btn-secondary">Reset</button>
+          <span id="count" class="count">Detected: 0</span>
+        </section>
+
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="results glass">
+        <h2>Sanitized Queue</h2>
+        <ul id="url-list" class="url-list"></ul>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
