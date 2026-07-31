@@ -21,6 +21,19 @@
         </div>
       </section>
 
+      <section id="mac-settings" class="settings glass" hidden>
+        <div class="settings-copy">
+          <h2>macOS Settings</h2>
+          <label for="show-in-dock">Show in Dock</label>
+          <p id="dock-setting-help">Turn this off to keep RemoveBlanks in the menu bar only. The menu bar icon stays available.</p>
+          <p id="dock-setting-status" class="setting-status" aria-live="polite"></p>
+        </div>
+        <label class="switch" aria-label="Show RemoveBlanks in the Dock">
+          <input id="show-in-dock" type="checkbox" aria-describedby="dock-setting-help dock-setting-status" disabled />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </section>
+
       <section class="panel glass">
         <section id="drop-zone" class="drop-zone">
           <label for="raw-input" class="input-label">Raw Input</label>
@@ -40,6 +53,7 @@
         <h2>Sanitized Queue</h2>
         <ul id="url-list" class="url-list"></ul>
       </section>
+
     </main>
 
     <script src="renderer.js"></script>
