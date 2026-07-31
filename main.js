@@ -1,9 +1,23 @@
 const { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, shell } = require('electron');
 const path = require('path');
+const { readPreferences, writePreferences } = require('./preferences');
 
 let mainWindow = null;
 let tray = null;
 let quitting = false;
+let showInDock = true;
+
+function preferencesPath() {
+  return path.join(app.getPath('userData'), 'preferences.json');
+}
+
+function applyDockPreference(shouldShowInDock) {
+  if (process.platform !== 'darwin') {
+    return;
+  }
+
+  app.setActivationPolicy(shouldShowInDock ? 'regular' : 'accessory');
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -89,7 +103,11 @@ function createTray() {
   ]));
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  const preferences = await readPreferences(preferencesPath());
+  showInDock = preferences.showInDock;
+  applyDockPreference(showInDock);
+
   createWindow();
   createTray();
 
@@ -133,4 +151,30 @@ ipcMain.handle('open-urls', async (_event, urls) => {
   }
 
   return { opened, failed };
+});
+
+ipcMain.handle('get-dock-preference', () => ({
+  supported: process.platform === 'darwin',
+  showInDock
+}));
+
+ipcMain.handle('set-dock-preference', async (_event, shouldShowInDock) => {
+  if (process.platform !== 'darwin') {
+    return { ok: false, error: 'Dock visibility is only supported on macOS.' };
+  }
+
+  if (typeof shouldShowInDock !== 'boolean') {
+    return { ok: false, error: 'Invalid Dock visibility preference.' };
+  }
+
+  const previousValue = showInDock;
+  try {
+    await writePreferences(preferencesPath(), { showInDock: shouldShowInDock });
+    applyDockPreference(shouldShowInDock);
+    showInDock = shouldShowInDock;
+    return { ok: true, showInDock };
+  } catch (error) {
+    applyDockPreference(previousValue);
+    return { ok: false, error: String(error) };
+  }
 });

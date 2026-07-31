@@ -129,9 +129,14 @@ body::after {
 
 .hero,
 .panel,
-.results {
+.results,
+.settings {
   margin: 10px 0;
   padding: 14px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .hero {
@@ -333,6 +338,95 @@ button:disabled {
   border-bottom: 0;
 }
 
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.settings-copy h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #677181;
+}
+
+.settings-copy label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.settings-copy p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.settings-copy .setting-status {
+  min-height: 18px;
+  color: #636c7c;
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #a2a8b2;
+  transition: background-color 150ms ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(29, 33, 39, 0.28);
+  transition: transform 150ms ease;
+}
+
+.switch input:checked + .switch-track {
+  background: #3478f6;
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(17px);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 3px solid rgba(52, 120, 246, 0.28);
+  outline-offset: 2px;
+}
+
+.switch input:disabled + .switch-track {
+  opacity: 0.55;
+  cursor: wait;
+}
+
 @media (max-width: 760px) {
   body {
     padding: 12px;
@@ -345,7 +439,8 @@ button:disabled {
 
   .hero,
   .panel,
-  .results {
+  .results,
+  .settings {
     margin: 8px 0;
     padding: 11px;
   }

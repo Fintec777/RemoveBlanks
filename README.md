@@ -9,6 +9,7 @@ Cross-platform desktop app (Electron) to clean whitespace from pasted/dropped UR
 - Adds `https://` if scheme is missing.
 - Runs on macOS, Windows, and Linux.
 - Adds a system tray/menu bar icon; closing the window hides to tray.
+- On macOS, a persistent setting can hide the Dock icon for menu-bar-only operation.
 
 ## Run
 ```bash

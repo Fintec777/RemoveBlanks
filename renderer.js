@@ -5,6 +5,9 @@ const dropZone = document.getElementById('drop-zone');
 const urlList = document.getElementById('url-list');
 const count = document.getElementById('count');
 const status = document.getElementById('status');
+const macSettings = document.getElementById('mac-settings');
+const showInDockToggle = document.getElementById('show-in-dock');
+const dockSettingStatus = document.getElementById('dock-setting-status');
 
 function extractUrlCandidates(text) {
   const deduped = [];
@@ -68,6 +71,50 @@ function render() {
   openBtn.disabled = normalized.length === 0;
 
   return normalized;
+}
+
+async function initializeDockPreference() {
+  if (!window.removeBlanksApi || typeof window.removeBlanksApi.getDockPreference !== 'function') {
+    return;
+  }
+
+  try {
+    const preference = await window.removeBlanksApi.getDockPreference();
+    if (!preference.supported) {
+      return;
+    }
+
+    showInDockToggle.checked = preference.showInDock;
+    showInDockToggle.disabled = false;
+    macSettings.hidden = false;
+  } catch (error) {
+    macSettings.hidden = false;
+    dockSettingStatus.textContent = `Could not load the Dock setting: ${String(error)}`;
+  }
+}
+
+async function updateDockPreference() {
+  const requestedValue = showInDockToggle.checked;
+  const previousValue = !requestedValue;
+  showInDockToggle.disabled = true;
+  dockSettingStatus.textContent = 'Saving…';
+
+  try {
+    const result = await window.removeBlanksApi.setDockPreference(requestedValue);
+    if (!result.ok) {
+      throw new Error(result.error || 'The Dock setting could not be saved.');
+    }
+
+    showInDockToggle.checked = result.showInDock;
+    dockSettingStatus.textContent = result.showInDock
+      ? 'RemoveBlanks now appears in the Dock.'
+      : 'RemoveBlanks is now running from the menu bar only.';
+  } catch (error) {
+    showInDockToggle.checked = previousValue;
+    dockSettingStatus.textContent = `Could not save the Dock setting: ${String(error)}`;
+  } finally {
+    showInDockToggle.disabled = false;
+  }
 }
 
 async function openUrls() {
@@ -163,4 +210,7 @@ dropZone.addEventListener('dragleave', () => {
 
 dropZone.addEventListener('drop', handleDrop);
 
+showInDockToggle.addEventListener('change', updateDockPreference);
+
 render();
+initializeDockPreference();

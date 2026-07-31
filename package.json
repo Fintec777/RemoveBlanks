@@ -6,6 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "test": "node --test",
     "dist": "electron-builder",
     "dist:mac": "electron-builder --mac",
     "dist:mac:unsigned": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac",
@@ -29,6 +30,7 @@
       "main.js",
       "preload.js",
       "renderer.js",
+      "preferences.js",
       "index.html",
       "styles.css",
       "assets/**/*"
